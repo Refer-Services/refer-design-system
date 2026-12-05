@@ -13,9 +13,10 @@ const ROOT = process.cwd()
 const APPS_DIR = path.resolve(
   ROOT,
   process.env.REFER_APPS_DIR ??
-    (["../refer-product/apps", "../olympus-backend/apps"].find((dir) =>
+    ["../refer-product/apps", "../olympus-backend/apps"].find((dir) =>
       existsSync(path.resolve(ROOT, dir))
-    ) ?? "../refer-product/apps")
+    ) ??
+    "../refer-product/apps"
 )
 const APPS = [
   { id: "portal", dir: "portal-frontend" },
