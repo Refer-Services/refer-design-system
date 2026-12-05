@@ -19,7 +19,7 @@ mapping to ours, and section names can clash with the export.
 """
 import re, sys, os
 
-# --- logical classes (the rules of @refer/i18n's refer-i18n/logical-classes lint, olympus-backend libs/ts/i18n) -----
+# --- logical classes (the rules of @refer/i18n's refer-i18n/logical-classes lint, refer-product libs/ts/i18n) -----
 SIDE = {"l": "s", "r": "e"}
 CORNER = {"l": "s", "r": "e", "tl": "ss", "tr": "se", "bl": "es", "br": "ee"}
 CENTRE = {"1/2", "[50%]"}  # left-1/2 with its translate centres whatever the direction: it stays

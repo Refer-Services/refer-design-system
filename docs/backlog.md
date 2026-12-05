@@ -5,7 +5,7 @@ override or reimplementation that keeps coming back in the apps, or a gap the ap
 around. Nothing here is decided: pick one up, settle it, ship it in `registry/refer/**`, then
 remove the local overrides it replaces in the apps.
 
-Evidence paths are in `olympus-backend/apps/portal-frontend/` unless noted.
+Evidence paths are in `refer-product/apps/portal-frontend/` unless noted.
 
 ## From the candidate-experience review (2026-10-28)
 
