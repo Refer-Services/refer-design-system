@@ -1,7 +1,10 @@
 // Builds data/usage.json: for every Refer UI component, which consuming app installs it, whether the app's copy
 // matches the DS source, and which files import it. The docs site reads the JSON (it can't see the monorepo).
 //
-//   REFER_APPS_DIR=../olympus-backend/apps npm run usage:build
+//   REFER_APPS_DIR=../refer-product/apps npm run usage:build
+//
+// Without REFER_APPS_DIR it reads the sibling checkout of the product repository: refer-product, or olympus-backend
+// for a checkout made before the rename (2026-12-05).
 import { execSync } from "child_process"
 import { existsSync, promises as fs, readFileSync } from "fs"
 import path from "path"
@@ -9,7 +12,11 @@ import path from "path"
 const ROOT = process.cwd()
 const APPS_DIR = path.resolve(
   ROOT,
-  process.env.REFER_APPS_DIR ?? "../olympus-backend/apps"
+  process.env.REFER_APPS_DIR ??
+    ["../refer-product/apps", "../olympus-backend/apps"].find((dir) =>
+      existsSync(path.resolve(ROOT, dir))
+    ) ??
+    "../refer-product/apps"
 )
 const APPS = [
   { id: "portal", dir: "portal-frontend" },
@@ -112,7 +119,7 @@ async function main() {
 
   const data = {
     generatedAt: new Date().toISOString(),
-    source: { repo: "olympus-backend", commit: source },
+    source: { repo: "refer-product", commit: source },
     apps: APPS.map((app) => app.id),
     components,
   }

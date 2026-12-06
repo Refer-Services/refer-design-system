@@ -21,7 +21,7 @@ npm run typecheck        # tsc --noEmit
 npm run format:write     # Prettier write
 npm run format:check     # Prettier check
 npm run registry:build   # Regenerate __registry__/index.tsx and registry JSON
-npm run usage:build      # Refresh data/usage.json from the apps (REFER_APPS_DIR, default ../olympus-backend/apps)
+npm run usage:build      # Refresh data/usage.json from the apps (REFER_APPS_DIR, default ../refer-product/apps or ../olympus-backend/apps)
 ```
 
 **No test framework is configured.** Use lint, typecheck, and manual preview for validation.
