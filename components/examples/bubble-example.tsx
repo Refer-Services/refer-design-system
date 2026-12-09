@@ -9,6 +9,9 @@ import {
   Bubble,
   BubbleContent,
   BubbleGroup,
+  BubbleQuote,
+  BubbleQuoteAuthor,
+  BubbleQuoteText,
   BubbleReactions,
 } from "@/registry/refer/ui/bubble"
 import { Button } from "@/registry/refer/ui/button"
@@ -27,6 +30,7 @@ export function BubbleExample() {
       <BubbleGrouped />
       <BubbleCollapsible />
       <BubbleButtonLinks />
+      <BubbleReplies />
       <BubbleWithReactions />
       <BubbleReactionsButtons />
     </ExampleWrapper>
@@ -491,6 +495,49 @@ function BubbleButtonLinks() {
             </Bubble>
           ))}
         </BubbleGroup>
+      </div>
+    </Example>
+  )
+}
+
+function BubbleReplies() {
+  return (
+    <Example title="Replies">
+      <div className="flex w-full max-w-md flex-col gap-8">
+        <Bubble variant="muted">
+          <BubbleContent>
+            My contact at Acme wants to meet you for the Backend Engineer role.
+            Can I make the intro?
+          </BubbleContent>
+        </Bubble>
+        <Bubble variant="tinted" align="end">
+          <BubbleContent className="flex flex-col gap-1.5">
+            <BubbleQuote asChild>
+              <button
+                type="button"
+                onClick={() => toast("Scrolls to the quoted message")}
+              >
+                <BubbleQuoteAuthor>Lia</BubbleQuoteAuthor>
+                <BubbleQuoteText>
+                  My contact at Acme wants to meet you for the Backend Engineer
+                  role. Can I make the intro?
+                </BubbleQuoteText>
+              </button>
+            </BubbleQuote>
+            Yes, please! Tuesday afternoon works for me.
+          </BubbleContent>
+        </Bubble>
+        <Bubble variant="secondary">
+          <BubbleContent className="flex flex-col gap-1.5">
+            <BubbleQuote>
+              <BubbleQuoteAuthor>You</BubbleQuoteAuthor>
+              <BubbleQuoteText>
+                Yes, please! Tuesday afternoon works for me.
+              </BubbleQuoteText>
+            </BubbleQuote>
+            Done. I introduced you both by email.
+          </BubbleContent>
+        </Bubble>
       </div>
     </Example>
   )
