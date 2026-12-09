@@ -83,6 +83,58 @@ function BubbleContent({
   )
 }
 
+function BubbleQuote({
+  asChild = false,
+  className,
+  ...props
+}: React.ComponentProps<"div"> & {
+  asChild?: boolean
+}) {
+  const Comp = asChild ? Slot : "div"
+
+  return (
+    // The message a reply answers, quoted at the top of the reply's content (WhatsApp's): its author and a line or two
+    // of it. As a button or a link (asChild) it takes the reader to that message.
+    <Comp
+      data-slot="bubble-quote"
+      className={cn(
+        "bg-card/70 border-primary/50 [button,a]:hover:bg-card focus-visible:outline-ring flex min-w-0 flex-col rounded-lg border-s-2 px-2.5 py-1.5 text-start text-xs focus-visible:outline-2 [button,a]:transition-colors",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function BubbleQuoteAuthor({
+  className,
+  ...props
+}: React.ComponentProps<"span">) {
+  return (
+    <span
+      data-slot="bubble-quote-author"
+      className={cn("font-semibold", className)}
+      {...props}
+    />
+  )
+}
+
+function BubbleQuoteText({
+  className,
+  ...props
+}: React.ComponentProps<"span">) {
+  return (
+    <span
+      data-slot="bubble-quote-text"
+      className={cn(
+        "text-muted-foreground line-clamp-2 [unicode-bidi:plaintext]",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
 const bubbleReactionsVariants = cva(
   "bg-card shadow-card absolute z-10 flex w-fit shrink-0 items-center justify-center gap-0.5 rounded-full px-2 py-0.5 text-xs has-[button]:p-0.5 [&_[data-slot=button]]:h-6 [&_[data-slot=button]]:gap-1 [&_[data-slot=button]]:px-2 [&_[data-slot=button]]:text-xs",
   {
@@ -123,4 +175,12 @@ function BubbleReactions({
   )
 }
 
-export { BubbleGroup, Bubble, BubbleContent, BubbleReactions }
+export {
+  BubbleGroup,
+  Bubble,
+  BubbleContent,
+  BubbleQuote,
+  BubbleQuoteAuthor,
+  BubbleQuoteText,
+  BubbleReactions,
+}
